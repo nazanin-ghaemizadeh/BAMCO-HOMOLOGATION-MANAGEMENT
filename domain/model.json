@@ -1,0 +1,1603 @@
+{
+ "tables": {
+  "roles": {
+   "title": "نقش‌ها",
+   "fields": {
+    "name": {
+     "l": "نام فارسی",
+     "kind": "text",
+     "req": true
+    }
+   }
+  },
+  "users": {
+   "title": "کاربران",
+   "fields": {
+    "name": {
+     "l": "نام",
+     "kind": "text",
+     "req": true
+    },
+    "role_id": {
+     "l": "نقش",
+     "kind": "ref",
+     "ref": "roles",
+     "req": true
+    },
+    "email": {
+     "l": "ایمیل",
+     "kind": "text"
+    }
+   }
+  },
+  "official_sources": {
+   "title": "منابع رسمی",
+   "fields": {
+    "name": {
+     "l": "عنوان منبع",
+     "kind": "text",
+     "req": true
+    },
+    "url": {
+     "l": "نشانی سند",
+     "kind": "url",
+     "req": true
+    },
+    "pdf": {
+     "l": "فایل PDF",
+     "kind": "url"
+    },
+    "checked": {
+     "l": "تاریخ بررسی",
+     "kind": "date"
+    }
+   }
+  },
+  "regulations": {
+   "title": "مقررات UNECE",
+   "fields": {
+    "number": {
+     "l": "شماره مقرره",
+     "kind": "text",
+     "req": true
+    },
+    "name": {
+     "l": "عنوان فارسی",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "عنوان انگلیسی رسمی",
+     "kind": "text"
+    },
+    "summary": {
+     "l": "خلاصه و هدف",
+     "kind": "long"
+    },
+    "topic": {
+     "l": "موضوع و خطر تحت کنترل",
+     "kind": "long"
+    },
+    "level": {
+     "l": "سطح تأیید نوع",
+     "kind": "text"
+    },
+    "status": {
+     "l": "وضعیت کاربرد",
+     "kind": "text"
+    },
+    "series": {
+     "l": "سری اصلاحات",
+     "kind": "text"
+    },
+    "scope": {
+     "l": "دامنه شمول",
+     "kind": "text"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "categories": {
+   "title": "حوزه‌های تخصصی",
+   "fields": {
+    "name": {
+     "l": "حوزه تخصصی",
+     "kind": "text",
+     "req": true
+    }
+   }
+  },
+  "regulation_categories": {
+   "title": "دسته‌بندی مقررات",
+   "fields": {
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "category_id": {
+     "l": "حوزه",
+     "kind": "ref",
+     "ref": "categories",
+     "req": true
+    }
+   }
+  },
+  "regulation_versions": {
+   "title": "نسخه‌ها و اصلاحیه‌ها",
+   "fields": {
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "name": {
+     "l": "شناسه نسخه (Revision / Document Symbol)",
+     "kind": "text",
+     "req": true
+    },
+    "series": {
+     "l": "سری اصلاحات (Series of Amendments)",
+     "kind": "text"
+    },
+    "supplement": {
+     "l": "مکمل (Supplement)",
+     "kind": "text"
+    },
+    "corrigendum": {
+     "l": "تصحیحیه (Corrigendum)",
+     "kind": "text"
+    },
+    "date": {
+     "l": "تاریخ اجرا",
+     "kind": "date"
+    },
+    "transition": {
+     "l": "مقررات انتقالی (Transitional Provisions)",
+     "kind": "long"
+    },
+    "difference": {
+     "l": "تغییرات",
+     "kind": "long"
+    },
+    "replacement": {
+     "l": "مقرره جایگزین",
+     "kind": "ref",
+     "ref": "regulations"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "regulation_clauses": {
+   "title": "بندها و مستندات فنی",
+   "fields": {
+    "version_id": {
+     "l": "نسخه",
+     "kind": "ref",
+     "ref": "regulation_versions",
+     "req": true
+    },
+    "number": {
+     "l": "بند یا پیوست",
+     "kind": "text",
+     "req": true
+    },
+    "name": {
+     "l": "عنوان",
+     "kind": "text",
+     "req": true
+    },
+    "kind": {
+     "l": "نوع الزام",
+     "kind": "text"
+    },
+    "body": {
+     "l": "متن و شواهد",
+     "kind": "long",
+     "req": true
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "regulation_applicability": {
+   "title": "دامنه کاربرد",
+   "fields": {
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه",
+     "kind": "ref",
+     "ref": "regulation_versions"
+    },
+    "name": {
+     "l": "گروه خودرو",
+     "kind": "text",
+     "req": true
+    },
+    "scope": {
+     "l": "شرایط و استثناها",
+     "kind": "long"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    }
+   }
+  },
+  "national_standards": {
+   "title": "الزامات INSO",
+   "fields": {
+    "number": {
+     "l": "شماره استاندارد ملی",
+     "kind": "text",
+     "req": true
+    },
+    "name": {
+     "l": "عنوان",
+     "kind": "text",
+     "req": true
+    },
+    "edition": {
+     "l": "ویرایش ملی",
+     "kind": "text"
+    },
+    "category": {
+     "l": "گروه خودرو",
+     "kind": "text"
+    },
+    "status": {
+     "l": "وضعیت الزام",
+     "kind": "text"
+    },
+    "date": {
+     "l": "تاریخ اجرا",
+     "kind": "date"
+    },
+    "foreign_terms": {
+     "l": "پذیرش گواهینامه خارجی",
+     "kind": "long"
+    },
+    "testing": {
+     "l": "آزمون داخلی یا خارجی",
+     "kind": "long"
+    },
+    "witness": {
+     "l": "شرایط شاهد آزمون",
+     "kind": "long"
+    },
+    "circular": {
+     "l": "بخشنامه و دستورالعمل",
+     "kind": "long"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "clause": {
+     "l": "بند یا جدول",
+     "kind": "text"
+    },
+    "checked": {
+     "l": "تاریخ بررسی",
+     "kind": "date"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "national_mappings": {
+   "title": "تطبیق مقررات ملی",
+   "fields": {
+    "national_id": {
+     "l": "استاندارد ملی",
+     "kind": "ref",
+     "ref": "national_standards",
+     "req": true
+    },
+    "regulation_id": {
+     "l": "مقرره متناظر",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "edition": {
+     "l": "نسخه پذیرفته‌شده",
+     "kind": "text"
+    },
+    "condition": {
+     "l": "شرایط تطبیق",
+     "kind": "long"
+    },
+    "clause": {
+     "l": "بند منبع",
+     "kind": "text"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "systems": {
+   "title": "سیستم‌ها",
+   "fields": {
+    "name": {
+     "l": "نام سیستم",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "عنوان انگلیسی",
+     "kind": "text"
+    }
+   }
+  },
+  "subsystems": {
+   "title": "زیرسیستم‌ها",
+   "fields": {
+    "name": {
+     "l": "نام زیرسیستم",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "عنوان انگلیسی",
+     "kind": "text"
+    },
+    "system_id": {
+     "l": "سیستم",
+     "kind": "ref",
+     "ref": "systems",
+     "req": true
+    }
+   }
+  },
+  "assemblies": {
+   "title": "مجموعه‌ها",
+   "fields": {
+    "name": {
+     "l": "نام مجموعه",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "عنوان انگلیسی",
+     "kind": "text"
+    },
+    "subsystem_id": {
+     "l": "زیرسیستم",
+     "kind": "ref",
+     "ref": "subsystems",
+     "req": true
+    }
+   }
+  },
+  "components": {
+   "title": "قطعات و مشخصه‌ها",
+   "fields": {
+    "name": {
+     "l": "نام فارسی",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "نام انگلیسی",
+     "kind": "text"
+    },
+    "code": {
+     "l": "کد قطعه",
+     "kind": "text"
+    },
+    "assembly_id": {
+     "l": "مجموعه",
+     "kind": "ref",
+     "ref": "assemblies",
+     "req": true
+    },
+    "sensitivity": {
+     "l": "حساسیت همولوگیشن",
+     "kind": "text"
+    },
+    "changes": {
+     "l": "انواع تغییرات مرتبط",
+     "kind": "long"
+    },
+    "docs": {
+     "l": "مدارک موردنیاز",
+     "kind": "long"
+    }
+   }
+  },
+  "component_parameters": {
+   "title": "پارامترهای قطعه",
+   "fields": {
+    "component_id": {
+     "l": "قطعه",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "name": {
+     "l": "پارامتر",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "عنوان انگلیسی",
+     "kind": "text"
+    },
+    "unit": {
+     "l": "واحد",
+     "kind": "text"
+    }
+   }
+  },
+  "dependencies": {
+   "title": "وابستگی قطعات",
+   "fields": {
+    "component_id": {
+     "l": "قطعه",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "dependent_id": {
+     "l": "قطعه وابسته",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "name": {
+     "l": "دلیل وابستگی",
+     "kind": "text",
+     "req": true
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "tests": {
+   "title": "آزمون‌های مقررات",
+   "fields": {
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه",
+     "kind": "ref",
+     "ref": "regulation_versions",
+     "req": true
+    },
+    "name": {
+     "l": "نام آزمون",
+     "kind": "text",
+     "req": true
+    },
+    "en": {
+     "l": "عنوان انگلیسی",
+     "kind": "text"
+    },
+    "objective": {
+     "l": "هدف آزمون",
+     "kind": "long"
+    },
+    "method": {
+     "l": "روش آزمون",
+     "kind": "long"
+    },
+    "conditions": {
+     "l": "شرایط اجرا",
+     "kind": "long"
+    },
+    "equipment": {
+     "l": "تجهیزات",
+     "kind": "long"
+    },
+    "samples": {
+     "l": "نمونه‌ها",
+     "kind": "long"
+    },
+    "acceptance": {
+     "l": "معیار پذیرش",
+     "kind": "long"
+    },
+    "destructive": {
+     "l": "مخرب بودن",
+     "kind": "text"
+    },
+    "level": {
+     "l": "سطح اجرا",
+     "kind": "text"
+    },
+    "clause": {
+     "l": "بند و پیوست",
+     "kind": "text"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "test_requirements": {
+   "title": "الزامات آزمون",
+   "fields": {
+    "test_id": {
+     "l": "آزمون",
+     "kind": "ref",
+     "ref": "tests",
+     "req": true
+    },
+    "clause_id": {
+     "l": "بند",
+     "kind": "ref",
+     "ref": "regulation_clauses",
+     "req": true
+    },
+    "name": {
+     "l": "الزام",
+     "kind": "text",
+     "req": true
+    }
+   }
+  },
+  "regulation_component_mapping": {
+   "title": "ماتریس ارتباط",
+   "fields": {
+    "component_id": {
+     "l": "قطعه",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه",
+     "kind": "ref",
+     "ref": "regulation_versions"
+    },
+    "level": {
+     "l": "سطح ارتباط",
+     "kind": "level",
+     "req": true
+    },
+    "reason": {
+     "l": "دلیل ارتباط",
+     "kind": "long",
+     "req": true
+    },
+    "parameters": {
+     "l": "پارامترها",
+     "kind": "long"
+    },
+    "changes": {
+     "l": "تغییرات مؤثر",
+     "kind": "long"
+    },
+    "tests": {
+     "l": "آزمون‌ها",
+     "kind": "long"
+    },
+    "clause": {
+     "l": "بند و پیوست",
+     "kind": "text"
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "impact_rules": {
+   "title": "قواعد تحلیل",
+   "fields": {
+    "name": {
+     "l": "نام قاعده",
+     "kind": "text",
+     "req": true
+    },
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه",
+     "kind": "ref",
+     "ref": "regulation_versions",
+     "req": true
+    },
+    "component_id": {
+     "l": "قطعه",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "kind": {
+     "l": "نوع تغییر",
+     "kind": "text"
+    },
+    "parameter": {
+     "l": "پارامتر",
+     "kind": "text",
+     "req": true
+    },
+    "operator": {
+     "l": "عملگر مقایسه",
+     "kind": "operator",
+     "req": true
+    },
+    "threshold": {
+     "l": "مقدار مقایسه",
+     "kind": "text"
+    },
+    "category": {
+     "l": "گروه خودرو",
+     "kind": "text",
+     "req": true
+    },
+    "market": {
+     "l": "بازار هدف",
+     "kind": "text"
+    },
+    "scope": {
+     "l": "دامنه گواهینامه",
+     "kind": "text",
+     "req": true
+    },
+    "exceptions": {
+     "l": "شرایط استثنا",
+     "kind": "long"
+    },
+    "authority": {
+     "l": "نظر مرجع لازم",
+     "kind": "text"
+    },
+    "dependency": {
+     "l": "شرط سامانه وابسته",
+     "kind": "text"
+    },
+    "outcome": {
+     "l": "نتیجه",
+     "kind": "risk",
+     "req": true
+    },
+    "reason": {
+     "l": "دلیل و شرایط اعمال",
+     "kind": "long",
+     "req": true
+    },
+    "action": {
+     "l": "نوع آزمون یا اقدام",
+     "kind": "long"
+    },
+    "report": {
+     "l": "اعتبار گزارش قبلی",
+     "kind": "long"
+    },
+    "docs": {
+     "l": "مدارک متأثر",
+     "kind": "long"
+    },
+    "revision": {
+     "l": "بازنگری (Revision)",
+     "kind": "text"
+    },
+    "extension": {
+     "l": "گسترش تأییدیه (Extension)",
+     "kind": "text"
+    },
+    "new_approval": {
+     "l": "تأیید نوع جدید",
+     "kind": "text"
+    },
+    "inquiry": {
+     "l": "استعلام",
+     "kind": "text"
+    },
+    "classification": {
+     "l": "بررسی Type / Variant / Version",
+     "kind": "text"
+    },
+    "clause": {
+     "l": "بند و پیوست",
+     "kind": "text",
+     "req": true
+    },
+    "source_id": {
+     "l": "منبع",
+     "kind": "ref",
+     "ref": "official_sources",
+     "req": true
+    },
+    "checked": {
+     "l": "تاریخ بررسی",
+     "kind": "date",
+     "req": true
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "rule_tests": {
+   "title": "آزمون‌های منتخب هر قاعده",
+   "fields": {
+    "rule_id": {
+     "l": "قاعده تحلیل",
+     "kind": "ref",
+     "ref": "impact_rules",
+     "req": true
+    },
+    "test_id": {
+     "l": "آزمون همان نسخه",
+     "kind": "ref",
+     "ref": "tests",
+     "req": true
+    },
+    "name": {
+     "l": "دلیل انتخاب آزمون",
+     "kind": "long",
+     "req": true
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "vehicles": {
+   "title": "خودروها",
+   "fields": {
+    "name": {
+     "l": "نام تجاری (Trade Name)",
+     "kind": "text",
+     "req": true
+    },
+    "commercial": {
+     "l": "نام بازرگانی (Commercial Name)",
+     "kind": "text"
+    },
+    "manufacturer": {
+     "l": "سازنده",
+     "kind": "text"
+    },
+    "category": {
+     "l": "گروه خودرو",
+     "kind": "text",
+     "req": true
+    },
+    "powertrain": {
+     "l": "قوای محرکه (Powertrain)",
+     "kind": "text"
+    },
+    "specs": {
+     "l": "مشخصات فنی",
+     "kind": "long"
+    },
+    "markets": {
+     "l": "بازارهای هدف",
+     "kind": "text"
+    }
+   }
+  },
+  "vehicle_types": {
+   "title": "تیپ‌های خودرو",
+   "fields": {
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles",
+     "req": true
+    },
+    "name": {
+     "l": "Type",
+     "kind": "text",
+     "req": true
+    }
+   }
+  },
+  "vehicle_variants": {
+   "title": "واریانت‌ها",
+   "fields": {
+    "type_id": {
+     "l": "Type",
+     "kind": "ref",
+     "ref": "vehicle_types",
+     "req": true
+    },
+    "name": {
+     "l": "Variant",
+     "kind": "text",
+     "req": true
+    }
+   }
+  },
+  "vehicle_versions": {
+   "title": "نسخه‌های خودرو",
+   "fields": {
+    "variant_id": {
+     "l": "Variant",
+     "kind": "ref",
+     "ref": "vehicle_variants",
+     "req": true
+    },
+    "name": {
+     "l": "Version",
+     "kind": "text",
+     "req": true
+    }
+   }
+  },
+  "vehicle_bom": {
+   "title": "ساختار محصول",
+   "fields": {
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles",
+     "req": true
+    },
+    "vehicle_version_id": {
+     "l": "نسخه خودرو",
+     "kind": "ref",
+     "ref": "vehicle_versions"
+    },
+    "component_id": {
+     "l": "قطعه",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "code": {
+     "l": "شماره فنی",
+     "kind": "text",
+     "req": true
+    },
+    "quantity": {
+     "l": "تعداد",
+     "kind": "int"
+    },
+    "supplier": {
+     "l": "تأمین‌کننده",
+     "kind": "text"
+    }
+   }
+  },
+  "vehicle_regulations": {
+   "title": "مقررات هر خودرو",
+   "fields": {
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles",
+     "req": true
+    },
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه",
+     "kind": "ref",
+     "ref": "regulation_versions"
+    },
+    "status": {
+     "l": "وضعیت تأیید",
+     "kind": "text"
+    }
+   }
+  },
+  "documents": {
+   "title": "پرونده مدارک",
+   "fields": {
+    "name": {
+     "l": "عنوان مدرک",
+     "kind": "text",
+     "req": true
+    },
+    "kind": {
+     "l": "نوع سند",
+     "kind": "doctype",
+     "req": true
+    },
+    "number": {
+     "l": "شماره سند",
+     "kind": "text"
+    },
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles"
+    },
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations"
+    },
+    "component_id": {
+     "l": "قطعه",
+     "kind": "ref",
+     "ref": "components"
+    }
+   }
+  },
+  "document_revisions": {
+   "title": "نسخه مدارک",
+   "fields": {
+    "document_id": {
+     "l": "مدرک",
+     "kind": "ref",
+     "ref": "documents",
+     "req": true
+    },
+    "name": {
+     "l": "شماره نسخه",
+     "kind": "text",
+     "req": true
+    },
+    "date": {
+     "l": "تاریخ صدور",
+     "kind": "date"
+    },
+    "body": {
+     "l": "متن قابل بازیابی",
+     "kind": "long"
+    },
+    "clause": {
+     "l": "بند یا صفحه",
+     "kind": "text"
+    },
+    "version_id": {
+     "l": "نسخه مقرره",
+     "kind": "ref",
+     "ref": "regulation_versions"
+    },
+    "file_id": {
+     "l": "پیوست",
+     "kind": "text"
+    },
+    "notes": {
+     "l": "شرح تغییر",
+     "kind": "long"
+    },
+    "review": {
+     "l": "وضعیت بررسی",
+     "kind": "review"
+    }
+   }
+  },
+  "certificates": {
+   "title": "گواهینامه‌ها",
+   "fields": {
+    "name": {
+     "l": "شماره گواهینامه",
+     "kind": "text",
+     "req": true
+    },
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه مقرره",
+     "kind": "ref",
+     "ref": "regulation_versions",
+     "req": true
+    },
+    "document_id": {
+     "l": "پرونده سند",
+     "kind": "ref",
+     "ref": "documents",
+     "req": true
+    },
+    "scope": {
+     "l": "دامنه گواهینامه (Approval Scope)",
+     "kind": "long",
+     "req": true
+    },
+    "authority": {
+     "l": "مرجع صادرکننده",
+     "kind": "text"
+    },
+    "date": {
+     "l": "تاریخ صدور",
+     "kind": "date"
+    },
+    "expiry": {
+     "l": "تاریخ انقضا",
+     "kind": "date"
+    },
+    "status": {
+     "l": "وضعیت",
+     "kind": "text"
+    }
+   }
+  },
+  "engineering_changes": {
+   "title": "درخواست تغییر مهندسی",
+   "fields": {
+    "name": {
+     "l": "شماره PCN یا ECN",
+     "kind": "text",
+     "req": true
+    },
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles",
+     "req": true
+    },
+    "type_id": {
+     "l": "Type",
+     "kind": "ref",
+     "ref": "vehicle_types"
+    },
+    "variant_id": {
+     "l": "Variant",
+     "kind": "ref",
+     "ref": "vehicle_variants"
+    },
+    "vehicle_version_id": {
+     "l": "Version",
+     "kind": "ref",
+     "ref": "vehicle_versions"
+    },
+    "market": {
+     "l": "بازار هدف",
+     "kind": "text",
+     "req": true
+    },
+    "category": {
+     "l": "گروه خودرو",
+     "kind": "text",
+     "req": true
+    },
+    "reason": {
+     "l": "دلیل تغییر",
+     "kind": "long",
+     "req": true
+    },
+    "date": {
+     "l": "تاریخ پیشنهادی اجرا",
+     "kind": "date"
+    },
+    "status": {
+     "l": "وضعیت درخواست",
+     "kind": "text"
+    }
+   }
+  },
+  "change_baselines": {
+   "title": "مبنای تأیید تغییر",
+   "fields": {
+    "change_id": {
+     "l": "درخواست",
+     "kind": "ref",
+     "ref": "engineering_changes",
+     "req": true
+    },
+    "certificate_id": {
+     "l": "گواهینامه",
+     "kind": "ref",
+     "ref": "certificates",
+     "req": true
+    }
+   }
+  },
+  "change_regulations": {
+   "title": "نسخه‌های مبنای درخواست",
+   "fields": {
+    "change_id": {
+     "l": "درخواست",
+     "kind": "ref",
+     "ref": "engineering_changes",
+     "req": true
+    },
+    "version_id": {
+     "l": "نسخه قابل‌اعمال",
+     "kind": "ref",
+     "ref": "regulation_versions",
+     "req": true
+    }
+   }
+  },
+  "engineering_change_items": {
+   "title": "اقلام تغییر",
+   "fields": {
+    "change_id": {
+     "l": "درخواست",
+     "kind": "ref",
+     "ref": "engineering_changes",
+     "req": true
+    },
+    "component_id": {
+     "l": "قطعه، سیستم یا مشخصه (Change Target)",
+     "kind": "ref",
+     "ref": "components",
+     "req": true
+    },
+    "kind": {
+     "l": "نوع تغییر",
+     "kind": "text",
+     "req": true
+    },
+    "parameter": {
+     "l": "پارامتر",
+     "kind": "text",
+     "req": true
+    },
+    "old_value": {
+     "l": "مشخصات فعلی",
+     "kind": "text",
+     "req": true
+    },
+    "new_value": {
+     "l": "مشخصات پیشنهادی",
+     "kind": "text",
+     "req": true
+    },
+    "old_part": {
+     "l": "شماره فنی فعلی",
+     "kind": "text"
+    },
+    "new_part": {
+     "l": "شماره فنی جدید",
+     "kind": "text"
+    },
+    "old_supplier": {
+     "l": "تأمین‌کننده فعلی",
+     "kind": "text"
+    },
+    "new_supplier": {
+     "l": "تأمین‌کننده جدید",
+     "kind": "text"
+    },
+    "exception_state": {
+     "l": "بررسی استثناها",
+     "kind": "text"
+    },
+    "authority": {
+     "l": "نظر مرجع",
+     "kind": "text"
+    },
+    "dependency": {
+     "l": "وضعیت سیستم وابسته",
+     "kind": "text"
+    }
+   }
+  },
+  "impact_assessments": {
+   "title": "تحلیل‌های ثبت‌شده",
+   "fields": {
+    "change_id": {
+     "l": "درخواست",
+     "kind": "ref",
+     "ref": "engineering_changes",
+     "req": true
+    },
+    "name": {
+     "l": "عنوان",
+     "kind": "text",
+     "req": true
+    },
+    "created_by": {
+     "l": "کارشناس",
+     "kind": "ref",
+     "ref": "users",
+     "req": true
+    },
+    "date": {
+     "l": "تاریخ",
+     "kind": "text"
+    },
+    "context": {
+     "l": "تصویر مبنای تصمیم",
+     "kind": "long"
+    }
+   }
+  },
+  "impact_assessment_results": {
+   "title": "نتایج تحلیل",
+   "fields": {
+    "assessment_id": {
+     "l": "تحلیل",
+     "kind": "ref",
+     "ref": "impact_assessments",
+     "req": true
+    },
+    "item_id": {
+     "l": "قلم تغییر",
+     "kind": "ref",
+     "ref": "engineering_change_items",
+     "req": true
+    },
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations"
+    },
+    "rule_id": {
+     "l": "قاعده",
+     "kind": "ref",
+     "ref": "impact_rules"
+    },
+    "outcome": {
+     "l": "سطح نتیجه",
+     "kind": "risk",
+     "req": true
+    },
+    "name": {
+     "l": "دلیل",
+     "kind": "text",
+     "req": true
+    },
+    "evidence": {
+     "l": "تصویر مستندات و اقدامات",
+     "kind": "long"
+    }
+   }
+  },
+  "test_plans": {
+   "title": "برنامه آزمون",
+   "fields": {
+    "name": {
+     "l": "عنوان آزمون",
+     "kind": "text",
+     "req": true
+    },
+    "number": {
+     "l": "شناسه آزمون",
+     "kind": "text",
+     "req": true
+    },
+    "vehicle_id": {
+     "l": "خودرو",
+     "kind": "ref",
+     "ref": "vehicles",
+     "req": true
+    },
+    "regulation_id": {
+     "l": "مقرره",
+     "kind": "ref",
+     "ref": "regulations",
+     "req": true
+    },
+    "test_id": {
+     "l": "تعریف آزمون",
+     "kind": "ref",
+     "ref": "tests"
+    },
+    "result_id": {
+     "l": "منشأ تحلیل",
+     "kind": "ref",
+     "ref": "impact_assessment_results"
+    },
+    "location": {
+     "l": "محل انجام",
+     "kind": "text"
+    },
+    "lab": {
+     "l": "آزمایشگاه",
+     "kind": "text"
+    },
+    "inspector": {
+     "l": "شرکت بازرسی",
+     "kind": "text"
+    },
+    "authority": {
+     "l": "مرجع صدور (Type Approval Authority)",
+     "kind": "text"
+    },
+    "witness": {
+     "l": "شاهد آزمون (Witness)",
+     "kind": "witness"
+    },
+    "samples": {
+     "l": "نمونه‌ها",
+     "kind": "text"
+    },
+    "quantity": {
+     "l": "تعداد نمونه",
+     "kind": "int"
+    },
+    "cost": {
+     "l": "هزینه",
+     "kind": "num"
+    },
+    "currency": {
+     "l": "واحد پول",
+     "kind": "currency"
+    },
+    "planned": {
+     "l": "تاریخ برنامه‌ریزی",
+     "kind": "date"
+    },
+    "owner": {
+     "l": "مسئول پیگیری",
+     "kind": "text"
+    },
+    "status": {
+     "l": "وضعیت اقدام",
+     "kind": "teststatus",
+     "req": true
+    }
+   }
+  },
+  "test_results": {
+   "title": "نتایج آزمون",
+   "fields": {
+    "plan_id": {
+     "l": "برنامه آزمون",
+     "kind": "ref",
+     "ref": "test_plans",
+     "req": true
+    },
+    "name": {
+     "l": "شماره گزارش آزمون",
+     "kind": "text",
+     "req": true
+    },
+    "date": {
+     "l": "تاریخ انجام",
+     "kind": "date",
+     "req": true
+    },
+    "outcome": {
+     "l": "نتیجه آزمون",
+     "kind": "testresult",
+     "req": true
+    },
+    "document_id": {
+     "l": "گزارش",
+     "kind": "ref",
+     "ref": "documents"
+    },
+    "notes": {
+     "l": "توضیحات",
+     "kind": "long"
+    }
+   }
+  },
+  "attachments": {
+   "title": "فایل‌های پیوست",
+   "fields": {
+    "name": {
+     "l": "نام فایل",
+     "kind": "text",
+     "req": true
+    },
+    "object_key": {
+     "l": "کلید فایل",
+     "kind": "text",
+     "req": true
+    },
+    "mime": {
+     "l": "قالب",
+     "kind": "text"
+    },
+    "size": {
+     "l": "حجم",
+     "kind": "int"
+    },
+    "change_id": {
+     "l": "درخواست تغییر",
+     "kind": "ref",
+     "ref": "engineering_changes"
+    },
+    "plan_id": {
+     "l": "برنامه آزمون",
+     "kind": "ref",
+     "ref": "test_plans"
+    },
+    "document_id": {
+     "l": "مدرک",
+     "kind": "ref",
+     "ref": "documents"
+    }
+   }
+  },
+  "assistant_reviews": {
+   "title": "بازبینی دستیار",
+   "fields": {
+    "name": {
+     "l": "پرسش",
+     "kind": "text",
+     "req": true
+    },
+    "mode": {
+     "l": "نوع خروجی",
+     "kind": "text"
+    },
+    "answer": {
+     "l": "پاسخ و ارجاعات",
+     "kind": "long",
+     "req": true
+    },
+    "review": {
+     "l": "نظر کارشناس",
+     "kind": "decision"
+    }
+   }
+  },
+  "audit_logs": {
+   "title": "تاریخچه عملیات",
+   "fields": {
+    "actor": {
+     "l": "کاربر",
+     "kind": "text",
+     "req": true
+    },
+    "action": {
+     "l": "عملیات",
+     "kind": "text",
+     "req": true
+    },
+    "entity": {
+     "l": "جدول",
+     "kind": "text",
+     "req": true
+    },
+    "entity_id": {
+     "l": "رکورد",
+     "kind": "text",
+     "req": true
+    },
+    "old_data": {
+     "l": "مقدار قبلی",
+     "kind": "long"
+    },
+    "new_data": {
+     "l": "مقدار جدید",
+     "kind": "long"
+    },
+    "at": {
+     "l": "زمان",
+     "kind": "text",
+     "req": true
+    }
+   }
+  }
+ },
+ "opts": {
+  "review": [
+   "pending",
+   "approved",
+   "rejected"
+  ],
+  "decision": [
+   "pending",
+   "approved",
+   "rejected"
+  ],
+  "risk": [
+   "red",
+   "orange",
+   "yellow",
+   "blue",
+   "green",
+   "gray"
+  ],
+  "level": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "unknown"
+  ],
+  "operator": [
+   "changed",
+   "increased",
+   "decreased",
+   "equals",
+   "crosses_above",
+   "crosses_below"
+  ],
+  "witness": [
+   "نیازمند بررسی",
+   "دارد",
+   "ندارد"
+  ],
+  "currency": [
+   "IRR",
+   "CNY",
+   "USD",
+   "EUR",
+   "TRY"
+  ],
+  "teststatus": [
+   "برنامه‌ریزی‌نشده",
+   "در انتظار نمونه",
+   "در انتظار تأیید",
+   "برنامه‌ریزی‌شده",
+   "در حال انجام",
+   "قبول",
+   "مردود",
+   "تکمیل‌شده"
+  ],
+  "testresult": [
+   "قبول",
+   "مردود",
+   "مشروط"
+  ],
+  "doctype": [
+   "Type Approval Certificate",
+   "Extension",
+   "Revision",
+   "Test Report",
+   "Information Document",
+   "Information Folder",
+   "COP Documents",
+   "Communication Form",
+   "Drawing",
+   "Technical Specification",
+   "PCN",
+   "ECN"
+  ]
+ }
+}
