@@ -1,0 +1,10 @@
+create table public.hm_links(id uuid primary key default gen_random_uuid(),case_id uuid not null references public.hm_cases(id),document_id uuid references public.hm_documents(id),plan_id uuid references public.hm_plans(id),requirement_id uuid references public.hm_requirements(id),emission_id uuid references public.hm_emissions(id),change_id uuid references public.hm_changes(id),data jsonb not null,created_by uuid default auth.uid() references auth.users(id),created_at timestamptz default now(),updated_at timestamptz default now(),revision integer not null default 1,check(num_nonnulls(document_id,plan_id,requirement_id,emission_id,change_id)>=2));
+alter table public.hm_links enable row level security;
+grant select,insert,update,delete on public.hm_links to authenticated;
+create policy hm_read on public.hm_links for select to authenticated using((select hm_private.role()) is not null);
+create policy hm_insert on public.hm_links for insert to authenticated with check((select hm_private.role()) in ('admin','homologation','technical','test') and created_by=(select auth.uid()));
+create policy hm_update on public.hm_links for update to authenticated using((select hm_private.role()) in ('admin','homologation','technical','test')) with check((select hm_private.role()) in ('admin','homologation','technical','test'));
+create policy hm_delete on public.hm_links for delete to authenticated using((select hm_private.role())='admin');
+create trigger hm_stamp before insert or update on public.hm_links for each row execute function hm_private.touch();
+create trigger hm_log after insert or update or delete on public.hm_links for each row execute function hm_private.audit();
+create index on public.hm_links(case_id);create index on public.hm_links(document_id);create index on public.hm_links(plan_id);create index on public.hm_links(requirement_id);create index on public.hm_links(emission_id);create index on public.hm_links(change_id);
