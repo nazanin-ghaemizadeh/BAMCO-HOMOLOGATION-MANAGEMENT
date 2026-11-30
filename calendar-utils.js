@@ -1,0 +1,9 @@
+// Persian calendar dates; ISO remains the storage format.
+const formatter=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+export const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+export const digits=s=>String(s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
+export function persianParts(iso){const d=new Date(iso+'T12:00:00Z');if(!Number.isFinite(+d))throw Error('تاریخ معتبر نیست.');const p=Object.fromEntries(formatter.formatToParts(d).map(p=>[p.type,p.value]));return [Number(p.year),Number(p.month),Number(p.day)];}
+export function toISO(year,month,day){if(![year,month,day].every(Number.isInteger)||year<1200||year>1600||month<1||month>12||day<1||day>31)throw Error('تاریخ شمسی معتبر نیست.');let start;for(let i=18;i<=23;i++){const d=new Date(Date.UTC(year+621,2,i,12));const p=persianParts(d.toISOString().slice(0,10));if(p[0]===year&&p[1]===1&&p[2]===1){start=d;break}}if(!start)throw Error('سال معتبر نیست.');start.setUTCDate(start.getUTCDate()+(month<=7?(month-1)*31:186+(month-7)*30)+day-1);const iso=start.toISOString().slice(0,10);if(persianParts(iso).join('/')!==[year,month,day].join('/'))throw Error('این روز در ماه انتخاب‌شده وجود ندارد.');return iso;}
+export function monthLength(y,m){if(m<7)return 31;if(m<12)return 30;try{toISO(y,m,30);return 30}catch{return 29}}
+export function parsePersian(value){const p=digits(value).trim().split(/[\/\-\.]/).map(Number);if(p.length!==3)throw Error('تاریخ را به صورت ۱۴۰۵/۰۹/۰۹ وارد کنید.');return toISO(...p)}
+export function displayPersian(iso){return iso?persianParts(iso).map((x,i)=>String(x).padStart(i?2:4,'0').replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c])).join('/') : ''}
